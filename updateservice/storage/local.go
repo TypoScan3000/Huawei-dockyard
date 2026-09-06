@@ -56,7 +56,7 @@ func (ussl *UpdateServiceStorageLocal) Supported(uri string) bool {
 	return false
 }
 
-// New creates an UpdateServceStorage interface with a local implmentation
+// New creates an UpdateServiceStorage interface with a local implementation
 func (ussl *UpdateServiceStorageLocal) New(uri string, km string) (UpdateServiceStorage, error) {
 	if !ussl.Supported(uri) {
 		return nil, fmt.Errorf("invalid url set in StorageLocal.New: %s", uri)
@@ -149,7 +149,7 @@ func (ussl *UpdateServiceStorageLocal) Put(proto string, key string, content []b
 	return r.Put(strings.Join(s[2:], "/"), content, method)
 }
 
-// Delete removes a file by a key. Key is "namespace/repositoryi/os/arch/appname"
+// Delete removes a file by a key. Key is "namespace/repository/os/arch/appname"
 func (ussl *UpdateServiceStorageLocal) Delete(proto string, key string) error {
 	s := strings.Split(key, "/")
 	if len(s) != 5 {
@@ -168,7 +168,7 @@ func (ussl *UpdateServiceStorageLocal) Delete(proto string, key string) error {
 func (ussl *UpdateServiceStorageLocal) List(proto string, key string) ([]string, error) {
 	s := strings.Split(key, "/")
 	if len(s) != 2 {
-		return nil, errors.New("invalid key deteced in StorageLocal.List")
+		return nil, errors.New("invalid key detected in StorageLocal.List")
 	}
 
 	r, err := NewLocalRepoWithKM(ussl.Path, proto, key, ussl.kmURL)

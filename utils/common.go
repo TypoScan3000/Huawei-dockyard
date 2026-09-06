@@ -60,7 +60,7 @@ func NewEncryptMethod(method string) EncryptMethod {
 	return EncryptNotSupported
 }
 
-// IsDirExist checks if a path is an existed dir
+// IsDirExist checks if a path is an existing dir
 func IsDirExist(path string) bool {
 	fi, err := os.Stat(path)
 
@@ -71,13 +71,13 @@ func IsDirExist(path string) bool {
 	return fi.IsDir()
 }
 
-// IsFileExist checks if a file url is an exist file
+// IsFileExist checks if a file url is an existing file
 func IsFileExist(filename string) bool {
 	_, err := os.Stat(filename)
 	return err == nil || os.IsExist(err)
 }
 
-// Containe checks if a target item exists in the list/map
+// Contain checks if a target item exists in the list/map
 func Contain(obj interface{}, target interface{}) (bool, error) {
 	targetValue := reflect.ValueOf(target)
 
@@ -153,7 +153,7 @@ func DecodeBasicAuth(authorization string) (username string, password string, er
 	return username, password, nil
 }
 
-// MD5 generates a md value of a key automaticly
+// MD5 generates a md value of a key automatically
 func MD5(key string) string {
 	md5String := fmt.Sprintf("dockyard %s is a container %d hub", key, time.Now().Unix())
 	h := md5.New()
@@ -213,7 +213,7 @@ func SHA256Sign(keyBytes []byte, contentBytes []byte) ([]byte, error) {
 	return rsa.SignPKCS1v15(rand.Reader, privKey, crypto.SHA256, hashed[:])
 }
 
-// SHA256Verify verifies if a content is valid by a signed data an a public key
+// SHA256Verify verifies if a content is valid by a signed data and a public key
 func SHA256Verify(keyBytes []byte, contentBytes []byte, signBytes []byte) error {
 	pubKey, err := getPubKey(keyBytes)
 	if err != nil {
@@ -269,7 +269,7 @@ func TokenMarshal(v interface{}, key string) ([]byte, error) {
 	return fernet.EncryptAndSign(buf.Bytes(), k)
 }
 
-// TokenUnmarshal decryptes a token and save the original data to `v`.
+// TokenUnmarshal decrypts a token and save the original data to `v`.
 func TokenUnmarshal(token string, key string, v interface{}) error {
 	k, err := fernet.DecodeKey(key)
 	if err != nil {

@@ -41,7 +41,7 @@ var daemonCmd = &cobra.Command{
 	Long:  ``,
 }
 
-// start Dockyard deamon subcommand
+// start Dockyard daemon subcommand
 var startDaemonCmd = &cobra.Command{
 	Use:   "start",
 	Short: "Start Dockyard's REST API daemon.",
@@ -49,7 +49,7 @@ var startDaemonCmd = &cobra.Command{
 	Run:   startDeamon,
 }
 
-// stop Dockyard deamon subcommand
+// stop Dockyard daemon subcommand
 var stopDaemonCmd = &cobra.Command{
 	Use:   "stop",
 	Short: "stop Dockyard's REST API daemon.",
@@ -57,7 +57,7 @@ var stopDaemonCmd = &cobra.Command{
 	Run:   stopDaemon,
 }
 
-// monitor Dockyard deamon subcommand
+// monitor Dockyard daemon subcommand
 var monitorDeamonCmd = &cobra.Command{
 	Use:   "monitor",
 	Short: "monitor Dockyard's REST API daemon.",
@@ -128,7 +128,7 @@ func stopDaemon(cmd *cobra.Command, args []string) {
 
 }
 
-// monitordAemon() monitor Dockyard's REST API deamon.
+// monitordAemon() monitor Dockyard's REST API daemon.
 func monitorDaemon(cmd *cobra.Command, args []string) {
 
 }

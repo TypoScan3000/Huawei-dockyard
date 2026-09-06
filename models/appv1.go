@@ -43,7 +43,7 @@ func (*AppV1) TableName() string {
 	return "app_v1"
 }
 
-// ArtifactV1 is the Artifcat V1 object
+// ArtifactV1 is the Artifact V1 object
 type ArtifactV1 struct {
 	ID            int64  `json:"id" gorm:"primary_key"`
 	AppV1ID       int64  `json:"app_v1_id" sql:"not null;default:0"`

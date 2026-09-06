@@ -80,7 +80,7 @@ func (t *DockerTagV2) TableName() string {
 	return "docker_tag_v2"
 }
 
-//GetTags return tas data of repository.
+//GetTags returns tag data of repository.
 func (r *DockerV2) GetTags(namespace, repository string) ([]string, error) {
 	if err := DB.Debug().Where("namespace = ? AND repository = ?", namespace, repository).First(&r).Error; err != nil {
 		return []string{}, err

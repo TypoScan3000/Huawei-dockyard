@@ -50,7 +50,7 @@ func init() {
 	RegisterRepo(appV1Protocal, &UpdateClientAppV1Repo{})
 }
 
-// Supported checks if a protocal is "appv1"
+// Supported checks if a protocol is "appv1"
 func (ap *UpdateClientAppV1Repo) Supported(protocal string) bool {
 	return protocal == appV1Protocal
 }

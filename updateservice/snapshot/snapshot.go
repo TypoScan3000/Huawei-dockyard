@@ -23,19 +23,19 @@ import (
 	"sync"
 )
 
-// Callback is a function that a snapshot plugin use after finish the `Process`
+// Callback is a function that a snapshot plugin uses after finish the `Process`
 // configuration.
 type Callback func(id string, output SnapshotOutputInfo) error
 
 type SnapshotInputInfo struct {
 	// Snapshot Plugin name.
 	// There are two types of Snapshot:
-	//   one is simple snapshot, just like 'appv1',calling 'Process' directly.
-	//   one is group snapshot, just like 'bycontainer/scanimage', using `scanimage` to 'Process'.
+	//   one is simple snapshot, just like 'appv1', calling 'Process' directly.
+	//   another is group snapshot, just like 'bycontainer/scanimage', using `scanimage` to 'Process'.
 	Name string
 	// Dockyard server host address,
 	Host string
-	// CallbackID, encrytped
+	// CallbackID, encrypted
 	// TODO with timestamp?
 	CallbackID string
 	// CallbackFunc: if callback is nil, the caller could handle it by itself
@@ -54,7 +54,7 @@ func (info *SnapshotInputInfo) GetName() (string, string) {
 	return n[0], ""
 }
 
-// TODO: Better structed
+// TODO: Better structured
 type SnapshotOutputInfo struct {
 	Data  []byte
 	Error error
